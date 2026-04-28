@@ -2,7 +2,7 @@
 // ========== Router Utama Aplikasi ==========
 
 class App{
-    private string $controller = 'Auth';
+    private string $controllerName = 'Auth';
     private string $method = 'index';
     private array $params = [];
 
@@ -16,25 +16,25 @@ class App{
             $controllerFile = __DIR__ . '/../controllers/' . $controllerName . '.php';
 
             if (file_exists($controllerFile)) {
-                $this -> controller = $controllerName;
+                $this -> controllerName = $controllerName;
                 unset($url[0]);
             } else {
-                $this -> notFount();
+                $this -> notFound();
                 return;
             }
         }
         // Load Conrtoller
-        require_once __DIR__ . '/../controllers/' . $this -> controller . '.php';
-        $this -> controller = new $this->controller();
+        require_once __DIR__ . '/../controllers/' . $this -> controllerName . '.php';
+        $controller = new $this->controllerName();
 
         // tentukan method dari URL segment 2
         // Misal URL: /auth/login -> method = login
         if(!empty($url[1])) {
-            if(method_exists($this -> controller, $url[1])) {
+            if(method_exists($controller, $url[1])) {
                 $this -> method = $url[1];
                 unset($url[1]);
             } else {
-                $this -> notFount();
+                $this -> notFound();
                 return;
             }
         }
@@ -43,7 +43,7 @@ class App{
         $this -> params = !empty($url) ? array_values($url) : [];
 
         // Jalankan controller -> method(parameter)
-        call_user_func_array([$this -> controller, $this -> method], $this -> params);
+        call_user_func_array([$controller, $this -> method], $this -> params);
     }
 
     private function parseUrl(): array {

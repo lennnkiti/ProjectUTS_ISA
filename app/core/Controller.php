@@ -7,9 +7,9 @@ class Controller {
         // Extract array $data menjadi variabel
         extract($data);
 
-        $viewPath = __DIR__ . '/../views/' . $view . '.php';
+        $viewPath = realpath(__DIR__ . '/../views/' . $view . '.php');
 
-        if (file_exists($viewPath)) {
+        if (!$viewPath || !file_exists($viewPath)) {
             die('View tidak ditemukan: ' . $viewPath);
         }
 

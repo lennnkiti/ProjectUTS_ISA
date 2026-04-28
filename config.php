@@ -9,7 +9,7 @@ define('DB_PASS', 'rahasia_admin');
 define('DB_NAME', 'isa_uts'); // Sesuaikan dengan nama DB kamu
 
 // Konfigurasi application
-define('APP_URL', 'http://securesharing.local');
+define('APP_URL', 'http://securefilesharing.local');
 define('APP_NAME', 'Pria Surabaya\'s Secure File Sharing');
 
 // Konfigurasi upload
