@@ -17,6 +17,9 @@ $currentPage = $currentPage ?? '';
         body { background-color: #f8f9fa;}
         .navbar-brand {font-weight: 700; letter-spacing: 1px;}
         .card { border: none; box-shadow: 0 2px 15px rgba(0,0,0,0.08);}
+
+        .navbar-dark .navbar-nav .nav-link {color: rgba(255,255,255,0.9) !important;}
+        .navbar-dark .navbar-brand {color:#ffffff !important;} 
     </style>
 </head>
 <body>

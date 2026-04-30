@@ -7,7 +7,7 @@ class CryptoServices {
 
     public function __construct() {
         // Key di hash jadi tempat 32 byte
-        $this -> key = hash('sha256'. AES_KEY, true);
+        $this -> key = hash('sha256', AES_KEY, true);
         $this -> cipher = AES_CIPHER;
     }
     
@@ -53,7 +53,7 @@ class CryptoServices {
             $this -> cipher,
             $this -> key,
             OPENSSL_RAW_DATA,
-            based64_decode($iv) 
+            base64_decode($iv) 
         );
 
         if($decrypted == false) {
