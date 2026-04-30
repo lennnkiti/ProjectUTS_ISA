@@ -26,7 +26,7 @@ class FileHandler extends Controller {
                 $errorCode = $_FILES['file']['error'] ?? 'Tidak ada index file';
     
                 $pesanError = 'Terjadi error saat upload! ';
-                if ($errorCode == 1) $pesanError = 'Ukuran file melebihi limit di php.ini (maks 2MB)!';
+                if ($errorCode == 1) $pesanError = 'Ukuran file melebihi limit di php.ini (maks 20MB)!';
                 if ($errorCode == 3) $pesanError = 'File hanya terupload sebagian (koneksi terputus)!';
                 if ($errorCode == 4) $pesanError = 'Tidak ada file yang dipilih!';
                 if ($errorCode == 6) $pesanError = 'Missing temporary folder di server Linux!';
