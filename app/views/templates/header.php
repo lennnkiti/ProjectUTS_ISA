@@ -18,8 +18,13 @@ $currentPage = $currentPage ?? '';
         .navbar-brand {font-weight: 700; letter-spacing: 1px;}
         .card { border: none; box-shadow: 0 2px 15px rgba(0,0,0,0.08);}
 
-        .navbar-dark .navbar-nav .nav-link {color: rgba(255,255,255,0.9) !important;}
-        .navbar-dark .navbar-brand {color:#ffffff !important;} 
+        .navbar {background-color: #0d6efd !important;}
+        .navbar .nav-link {color: #ffffff !important}
+        .navbar .nav-link:hover {color #cfe2ff !important}
+        .navbar .nav-link.active {color: #ffffff !important; font-weight: 600;}
+        .navbar-toggler {border-color: rgba(255,255,255,0.5) !important;}
+        .dropdown-menu {background-color: #ffffff;}
+        .dropdown-item {color: #212529 !important;}
     </style>
 </head>
 <body>
