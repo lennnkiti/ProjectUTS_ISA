@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/../../services/SecurityService.php';
 $title = 'Login - ' . APP_NAME;
 require_once __DIR__ . '/../templates/header.php';
 ?>
@@ -28,6 +29,9 @@ require_once __DIR__ . '/../templates/header.php';
             <?php endif; ?>
 
             <form method="POST" action="<?= APP_URL ?>/auth/login">
+                <!-- CSRF PROTECTION -->
+                <input type="hidden" name="csrf_token"
+                    value="<?= SecurityService::generateCSRFToken() ?>">
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Email</label>
                     <div class="input-group">

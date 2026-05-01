@@ -125,4 +125,48 @@
     </div>
 </div>
 
+<!-- Security Logs -->
+<div class="card p-4 mt-4">
+    <h5 class="fw-bold mb-3">
+        <i class="bi bi-shield-exclamation text-danger"></i> Security Logs
+    </h5>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle table-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>Waktu</th>
+                    <th>Event</th>
+                    <th>Detail</th>
+                    <th>IP Address</th>
+                    <th>User</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($securityLogs as $log): ?>
+                <tr>
+                    <td><small><?= $log['created_at'] ?></small></td>
+                    <td>
+                        <?php
+                        $badgeClass = match($log['event_type']) {
+                            'LOGIN_SUCCESS'           => 'bg-success',
+                            'LOGIN_FAILED'            => 'bg-warning text-dark',
+                            'BRUTE_FORCE_BLOCKED'     => 'bg-danger',
+                            'SQL_INJECTION_ATTEMPT'   => 'bg-danger',
+                            default                   => 'bg-secondary'
+                        };
+                        ?>
+                        <span class="badge <?= $badgeClass ?>">
+                            <?= $log['event_type'] ?>
+                        </span>
+                    </td>
+                    <td><small><?= htmlspecialchars($log['detail'] ?? '-') ?></small></td>
+                    <td><code><?= $log['ip_address'] ?></code></td>
+                    <td><small><?= htmlspecialchars($log['user_name'] ?? 'Guest') ?></small></td>
+                </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+</div>
+
 <?php require_once __DIR__ . '/../templates/footer.php'; ?>

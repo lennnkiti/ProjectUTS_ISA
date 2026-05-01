@@ -20,9 +20,37 @@ class auth extends Controller {
             $this -> redirect('dashboard');
         }
 
+        // Load Security Services
+        require_once __DIR__ . '/../services/SecurityService.php';
+        $security= new SecurityService();
+
+        $ip = $_SERVER['REMOTE_ADDR'];
+
         if($_SERVER['REQUEST_METHOD'] === 'POST') {
             $email = trim($_POST['email'] ?? '');
             $password = trim($_POST['password'] ?? '');
+
+            // Cek CSRF Token
+            if(!SecurityService::validateCSRFToken($_POST['csrf_token'] ?? '')) {
+                $this->view('auth/login', ['error' => 'Invalid Request!']);
+                return;
+            }
+
+            //Cek Rate Limiting
+            if($security->isRateLimited($ip)) {
+                $security->logSecurityEvent('BRUT_FORCE_BLOCKED', "Email: $email");
+                $this->view('auth/login', [
+                    'error' => 'Terlalu banyak percobaan login! Coba lagi dalam 15 menit!'
+                ]);
+            }
+
+            // Deteksi SQL Injection
+            if($security->detectSQLInjection($email) || $security->detectSQLInjection($password)) {
+                $security->logSecurityEvent('SQL_INJECTION_ATTEMP', "Email: $email");
+                $this->view('auth/login', [
+                    'error' => 'Input tidak valid!'
+                ]);
+            }
 
             // Validasi input tidak kosong
             if (empty($email) || empty($password)) {
@@ -50,8 +78,13 @@ class auth extends Controller {
                     $this -> redirect('dashboard');
                 }
             } else {
+                // gagal login
+                $security->recordLoginAttempt($ip, $email, false);
+                $security->logSecurityEvent('LOGIN_FAILED', "Email: $email");
+
+                $remaining = $security->getRemainingAttempts($ip);
                 $this -> view('auth/login', [
-                    'error' => 'Email atau password salah'
+                    'error' => "Email atau password salah! Sisa percobaan: $remaining"
                 ]);
             }
         } else {

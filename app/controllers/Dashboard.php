@@ -24,18 +24,23 @@ class Dashboard extends Controller {
 
     public function admin(): void {
         $this ->requireAdmin();
+
+        require_once __DIR__ . '/../services/SecurityService.php';
         
         $fileModel = $this->model('File_model');
         $userModel = $this->model('User_model');
+        $securityService = new SecurityService();
 
         $allFiles = $fileModel->getAllFiles();
         $allUsers = $userModel->getAllUsers();
+        $securityLogs = $securityService->getSecurityLogs(50);
 
         $this->view('dashboard/admin', [
             'title' => 'Admin Panel - ' . APP_NAME,
             'currentPage' => 'admin',
             'allFiles' => $allFiles,
-            'allUsers' => $allUsers
+            'allUsers' => $allUsers,
+            'securityLogs' => $securityLogs
         ]);
     }
 }
