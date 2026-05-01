@@ -47,6 +47,12 @@ class File_model {
 
     // Hapus file dari Database
     public function deleteFile(int $fileId): bool {
+        // hapus shared link sebelum hapus file
+        $stmt = $this->db->prepare(
+            'DELETE FROM shared_link WHERE files_idfiles = ?'
+        );
+        $stmt->execute([$fileId]);
+
         $stmt = $this->db->prepare(
             'DELETE FROM files WHERE idfiles = ?'
         );

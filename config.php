@@ -1,5 +1,6 @@
 <?php
 // Konfigurasi dasar aplikasi
+date_default_timezone_set('Asia/Jakarta');
 
 // Konfigurasi Database
 define('DB_HOST', '127.0.0.1');
