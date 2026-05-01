@@ -29,7 +29,7 @@ class Dashboard extends Controller {
         $userModel = $this->model('User_model');
 
         $allFiles = $fileModel->getAllFiles();
-        $allUsers = $userModel->getAllUser();
+        $allUsers = $userModel->getAllUsers();
 
         $this->view('dashboard/admin', [
             'title' => 'Admin Panel - ' . APP_NAME,
