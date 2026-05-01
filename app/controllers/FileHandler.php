@@ -114,7 +114,11 @@ class FileHandler extends Controller {
         $file = $this->fileModel->getFileByIdAndUser($fileId, $_SESSION['user_id']);
 
         if(!$file) {
-            die('<div class="alert alert-danger">File tidak ditemukan atau bukan milik Anda!</div>');
+            if($_SESSION['user_role'] === 'admin'){
+                die('<div class="alert alert-danger">Anda tidak boleh membaca file user!</div>');
+            } else {
+                die('<div class="alert alert-danger">File tidak ditemukan atau bukan milik Anda!</div>');
+            }
         }
 
         $encryptedPath = UPLOAD_PATH . $file['encrypted_name'];
@@ -199,7 +203,11 @@ class FileHandler extends Controller {
 
     // Delete
     public function delete(int $fileId): void {
-        $file = $this->fileModel->getFileByIdAndUser($fileId, $_SESSION['user_id']);
+        if ($_SESSION['user_role'] === 'admin') {
+            $file = $this->fileModel->getFileById($fileId);
+        } else {
+            $file = $this->fileModel->getFileByIdAndUser($fileId, $_SESSION['user_id']);
+        }
 
         if(!$file) {
             die('File tidak ditemukan!');

@@ -35,7 +35,7 @@ class Dashboard extends Controller {
             'title' => 'Admin Panel - ' . APP_NAME,
             'currentPage' => 'admin',
             'allFiles' => $allFiles,
-            'allUser' => $allUsers
+            'allUsers' => $allUsers
         ]);
     }
 }

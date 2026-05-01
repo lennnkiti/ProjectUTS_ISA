@@ -6,9 +6,14 @@
             <i class="bi bi-house text-primary"></i>
             Selamat datang, <?= htmlspecialchars($_SESSION['user_name']) ?>!
         </h4>
-        <a href="<?= APP_URL ?>/filehandler/upload" class="btn btn-primary">
-            <i class="bi bi-upload"></i> Upload File
-        </a>
+        <div>
+            <a href="<?= APP_URL ?>/report/exportPdf" class="btn btn-outline-danger me-2">
+                <i class="bi bi-file-pdf"></i> Export PDF
+            </a>
+            <a href="<?= APP_URL ?>/filehandler/upload" class="btn btn-primary">
+                <i class="bi bi-upload"></i> Upload File
+            </a>
+        </div>
     </div>
 </div>
 

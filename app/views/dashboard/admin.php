@@ -1,8 +1,14 @@
 <?php require_once __DIR__ . '/../templates/header.php'; ?>
 
-<h4 class="fw-bold mb-4">
-    <i class="bi bi-gear text-danger"></i> Admin Panel
-</h4>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold mb-0">
+        <i class="bi bi-gear text-danger"></i> Admin Panel
+    </h4>
+    <a href="<?= APP_URL ?>/report/exportPdf" class="btn btn-outline-danger">
+        <i class="bi bi-file-pdf"></i> Export Laporan PDF
+    </a>
+</div>
+
 
 <!-- Stats -->
 <div class="row mb-4">
