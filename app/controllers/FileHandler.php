@@ -5,16 +5,19 @@ class FileHandler extends Controller {
     private object $fileModel;
     private object $cryptoService;
     private object $hashService;
+    private object $securityService;
 
     public function __construct() {
         $this->requireLogin();
 
         require_once __DIR__ . '/../services/CryptoServices.php';
         require_once __DIR__ . '/../services/HashServices.php';
+        require_once __DIR__ . '/../services/SecurityServices.php';
 
         $this->fileModel = $this->model('File_model');
         $this->cryptoService = new CryptoServices();
         $this->hashService = new HashServices();
+        $this->securityService = new SecurityService();
     }
 
     // UPLOAD
@@ -58,10 +61,7 @@ class FileHandler extends Controller {
             }
 
             try{
-                // 1. Hash file sblm enkripsi (buat integrity check)
-                $fileHash = $this->hashService->hashFile($tmpPath);
-
-                // 2. Enkripsi dgn AES-256-CBC
+                // 1. Enkripsi dgn AES-256-CBC
                 $encrypted = $this->cryptoService->encryptFile($tmpPath);
                 $encryptedName = $this->hashService->generateEncryptedName($originalName);
                 $savePath = UPLOAD_PATH . $encryptedName;
@@ -74,7 +74,6 @@ class FileHandler extends Controller {
                     $_SESSION['user_id'],
                     $originalName,
                     $encryptedName,
-                    $fileHash,
                     $encrypted['iv']
                 );
 
@@ -124,11 +123,26 @@ class FileHandler extends Controller {
         $encryptedPath = UPLOAD_PATH . $file['encrypted_name'];
 
         if(!file_exists($encryptedPath)){
-            die('<div class="alert alert-danger">File fisik tidak ditemukan!</div>');
+            die('<div class="container mt-4"><div class="alert alert-danger">
+                <i class="bi bi-exclamation-triangle"></i>
+                File fisik tidak ditemukan!</div></div>');
         }
 
         // Integrity check, apakah file sudah dimodifikasi??
         $currentHash = $this->hashService->hashFile($encryptedPath);
+
+        if (!hash_equals($file['file_hash'], $currentHash)) {
+            // Hash berbeda = file sudah dimodifikasi!
+            $this->securityService->logSecurityEvent(
+                'FILE_INTEGRITY_FAILED',
+                'File ' . $file['original_name'] . ' hash mismatch!'
+            );
+            die('<div class="container mt-4"><div class="alert alert-danger">
+                <i class="bi bi-shield-x"></i>
+                <strong>Integrity Check Gagal!</strong><br>
+                File telah dimodifikasi atau corrupt. Download di cancel demi keamanan.
+                </div></div>');
+        }
 
         try{
             // Dekripsi file
