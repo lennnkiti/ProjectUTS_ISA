@@ -23,3 +23,6 @@ define('AES_CIPHER', 'AES-256-CBC'); // Cipher untuk AES-256
 
 // Default expired link (dalam jam)
 define('LINK_EXPIRY_HOURS', 24);
+
+// Session timeout
+define('SESSION_TIMEOUT', 30 * 60);

@@ -21,6 +21,15 @@ require_once __DIR__ . '/../templates/header.php';
                 </div>
             <?php endif; ?>
 
+            <?php if (!empty($_SESSION['timeout_msg'])): ?>
+                <div class="alert alert-warning alert-dismissible fade show">
+                    <i class="bi bi-clock-history"></i>
+                    <?= htmlspecialchars($_SESSION['timeout_msg']) ?>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                <?php unset($_SESSION['timeout_msg']); ?>
+            <?php endif; ?>
+
             <?php if (!empty($success)): ?>
                 <div class = "alert alert-success">
                     <i class="bi bi-check-circle"></i>
