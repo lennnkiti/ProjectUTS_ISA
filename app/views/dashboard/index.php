@@ -1,5 +1,14 @@
 <?php require_once __DIR__ . '/../templates/header.php'; ?>
 
+<?php if (!empty($_SESSION['upload_success'])): ?>
+    <div class="alert alert-success alert-dismissible fade show">
+        <i class="bi bi-check-circle"></i>
+        <?= htmlspecialchars($_SESSION['upload_success']) ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <?php unset($_SESSION['upload_success']); ?>
+<?php endif; ?>
+
 <div class="row">
     <div class="col-12">
         <h4 class="fw-bold mb-4">

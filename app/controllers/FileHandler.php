@@ -69,20 +69,21 @@ class FileHandler extends Controller {
                 // 3. Simpan file terenkripsi ke disk
                 file_put_contents($savePath, $encrypted['encrypted']);
 
-                // 4. Simpan metadata ke database
+                // 4. Hash file SETELAH enkripsi untuk integrity check
+                $encryptedHash = $this->hashService->hashFile($savePath);
+
+                // 5. Simpan metadata ke database
                 $saved = $this->fileModel->saveFile(
                     $_SESSION['user_id'],
                     $originalName,
                     $encryptedName,
+                    $encryptedHash,
                     $encrypted['iv']
                 );
 
                 if($saved) {
-                    $this->view('dashboard/upload', [
-                        'title' => 'Upload File',
-                        'currentPage' => 'upload',
-                        'success' => 'File "' . htmlspecialchars($originalName) . '" berhasil diupload dan dienkripsi!'
-                    ]);
+                    $_SESSION['upload_success'] = 'File "' . htmlspecialchars($originalName) . '" berhasil diupload dan dienkripsi!';
+                    $this->redirect('dashboard');
                 } else {
                     $this->view('dashboard/upload', [
                         'title' => 'Upload File',
