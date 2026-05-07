@@ -12,7 +12,7 @@ class FileHandler extends Controller {
 
         require_once __DIR__ . '/../services/CryptoServices.php';
         require_once __DIR__ . '/../services/HashServices.php';
-        require_once __DIR__ . '/../services/SecurityServices.php';
+        require_once __DIR__ . '/../services/SecurityService.php';
 
         $this->fileModel = $this->model('File_model');
         $this->cryptoService = new CryptoServices();
