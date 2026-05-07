@@ -1,26 +1,5 @@
 <?php require_once __DIR__ . '/../templates/header.php'; ?>
 
-<?php
-    // Data masking
-
-    // Sensor email
-    function maskEmail(string $email): string {
-        [$local, $domain] = explode('@', $email);
-        $masked = substr($local, 0, 2) . str_repeat('*', max(3, strlen($local) - 2 ));
-        return $masked . '@' . $domain;
-    }
-
-    // Sensor hash
-    function maskHash(string $hash): string {
-        return substr($hash, 0 ,6) . '****' . substr($hash, -4);
-    }
-
-    // Sensor nama file enkripsi
-    function maskEncryptedName(string $name): string {
-        return substr($name, 0,8) . '********' . substr($name, -4);
-    }
-?>
-
 <div class="d-flex justify-content-between align-items-center mb-4">
     <h4 class="fw-bold mb-0">
         <i class="bi bi-gear text-danger"></i> Admin Panel
@@ -73,11 +52,7 @@
                             <i class="bi bi-person-circle text-secondary"></i>
                             <?= htmlspecialchars($user['name']) ?>
                         </td>
-                        <td>
-                            <?= htmlspecialchars(maskEmail($user['email'])) ?>
-                            <i class="bi bi-eye-slash text-muted"
-                                title="Email disensor untuk keamanan"></i>
-                        </td>
+                        <td><?= htmlspecialchars($user['email']) ?></td>
                         <td>
                             <?php if ($user['role'] === 'admin'): ?>
                                 <span class="badge bg-danger">Admin</span>
@@ -118,21 +93,17 @@
                         <i class="bi bi-file-earmark-lock text-primary"></i>
                         <?= htmlspecialchars($file['original_name']) ?>
                         <br>
-                        <small class="text-muted">
-                            <?= maskEncryptedName($file['encrypted_name']) ?>
-                        </small>
+                        <small class="text-muted"><?= $file['encrypted_name'] ?></small>
                     </td>
                     <td>
                         <small>
                             <?= htmlspecialchars($file['owner_name']) ?><br>
-                            <span class="text-muted"><?= htmlspecialchars(maskEmail($file['owner_email'])) ?></span>
+                            <span class="text-muted"><?= htmlspecialchars($file['owner_email']) ?></span>
                         </small>
                     </td>
                     <td>
                         <code style="font-size:10px">
-                            <?= maskHash($file['file_hash']) ?>
-                            <i class="bi bi-shield-lock text-success"
-                                title="Hash disensor - Data Masking"></i>
+                            <?= substr($file['file_hash'], 0, 20)?>...
                         </code>
                     </td>
                     <td><small><?= $file['uploaded_at'] ?></small></td>

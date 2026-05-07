@@ -147,18 +147,5 @@ class auth extends Controller {
         session_destroy();
         $this -> redirect('auth/login');
     }
-
-    // Refresh session - dipanggil via AJAX dari warning model
-    public function refresh(): void {
-        if(isset($_SESSION['user_id'])) {
-            $_SESSION['last_activity'] = time();
-            http_response_code(200);
-            echo json_encode(['status' => 'ok']);
-        } else {
-            http_response_code(401);
-            echo json_encode(['status' => 'expired']);
-        }
-        exit();
-    }
 }
 ?>
