@@ -10,11 +10,12 @@ define('DB_PASS', 'rahasia_admin');
 define('DB_NAME', 'isa_uts'); // Sesuaikan dengan nama DB kamu
 
 // Konfigurasi application
+//define('APP_URL', 'http://10.12.219.24');
 define('APP_URL', 'http://securefilesharing.local');
 define('APP_NAME', 'Pria Surabaya\'s Secure File Sharing');
 
 // Konfigurasi upload
-define('UPLOAD_PATH', __DIR__ . '/public/uploads/');
+define('UPLOAD_PATH', __DIR__ . '/public/uploads/');    
 define('MAX_FILE_SIZE', 20 * 1024 * 1024); // 20 MB
 
 // Konfigurasi AES
