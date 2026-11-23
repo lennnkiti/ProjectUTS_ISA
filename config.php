@@ -11,7 +11,7 @@ define('DB_NAME', 'isa_uts');  // Sesuaikan dengan nama DB kamu
 
 // Konfigurasi application
 // define('APP_URL', 'http://10.122.229.44');  // IP Wifi
-define('APP_URL', 'http://securefilesharing.local');
+define('APP_URL', 'http://127.0.0.1:8000');
 define('APP_NAME', "Pria Surabaya's Secure File Sharing");
 
 // Konfigurasi upload

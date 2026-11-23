@@ -25,7 +25,7 @@ if (isset($_SESSION['user_id'])) {
         session_destroy();
         session_start();
         $_SESSION['timeout_msg'] = 'Sesi anda telah berakhir karena tidak ada aktivitas selama 30 menit. Silahkan login kembali!';
-        header('Location:  '. 'http://securefilesharing.local/auth/login');
+        header('Location: ' . APP_URL . '/auth/login');
         exit();
     }
 

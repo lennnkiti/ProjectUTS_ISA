@@ -1,0 +1,1020 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: 07_admin_and_security.spec.js >> Fitur 7: Panel Administrator, Least Privilege & Data Masking >> TC-ADM-02 [UI DEFECT]: Antarmuka admin tidak boleh menyajikan tombol unduh yang memicu fatal error die()
+- Location: tests\07_admin_and_security.spec.js:52:3
+
+# Error details
+
+```
+Error: expect(locator).toHaveCount(expected) failed
+
+Locator:  locator('a.btn-success i.bi-download').first()
+Expected: 0
+Received: 1
+Timeout:  3000ms
+
+Call log:
+  - Expect "toHaveCount" locator('a.btn-success i.bi-download').first() with timeout 3000ms
+  - waiting for locator('a.btn-success i.bi-download').first()
+    10 × locator resolved to 1 element
+       - unexpected value "1"
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=f6e1]:
+  - navigation [ref=f6e2]:
+    - generic [ref=f6e3]:
+      - link " Pria Surabaya's Secure File Sharing" [ref=f6e4] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/dashboard
+        - generic [ref=f6e5]: 
+        - text: Pria Surabaya's Secure File Sharing
+      - generic [ref=f6e6]:
+        - list [ref=f6e7]:
+          - listitem [ref=f6e8]:
+            - link " Dashboard" [ref=f6e9] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard
+              - generic [ref=f6e10]: 
+              - text: Dashboard
+          - listitem [ref=f6e11]:
+            - link " Upload" [ref=f6e12] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/filehandler/upload
+              - generic [ref=f6e13]: 
+              - text: Upload
+          - listitem [ref=f6e14]:
+            - link " Admin Panel" [ref=f6e15] [cursor=pointer]:
+              - /url: http://127.0.0.1:8000/dashboard/admin
+              - generic [ref=f6e16]: 
+              - text: Admin Panel
+        - list [ref=f6e17]:
+          - listitem [ref=f6e18]:
+            - link " Administrator ISA\\ admin" [ref=f6e19] [cursor=pointer]:
+              - /url: "#"
+              - generic [ref=f6e20]: 
+              - text: Administrator ISA\
+              - generic [ref=f6e21]: admin
+            - text: 
+  - generic [ref=f6e22]:
+    - generic [ref=f6e23]:
+      - heading " Admin Panel" [level=4] [ref=f6e24]:
+        - generic [ref=f6e25]: 
+        - text: Admin Panel
+      - link " Export Laporan PDF" [ref=f6e26] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/report/exportPdf
+        - generic [ref=f6e27]: 
+        - text: Export Laporan PDF
+    - generic [ref=f6e28]:
+      - generic [ref=f6e30]:
+        - generic [ref=f6e31]: 
+        - heading "Total User" [level=5] [ref=f6e32]
+        - heading "13" [level=2] [ref=f6e33]
+      - generic [ref=f6e35]:
+        - generic [ref=f6e36]: 
+        - heading "Total Files" [level=5] [ref=f6e37]
+        - heading "43" [level=2] [ref=f6e38]
+    - generic [ref=f6e39]:
+      - heading " Daftar User" [level=5] [ref=f6e40]:
+        - generic [ref=f6e41]: 
+        - text: Daftar User
+      - table [ref=f6e43]:
+        - rowgroup [ref=f6e44]:
+          - row [ref=f6e45]:
+            - columnheader "#" [ref=f6e46]
+            - columnheader "Nama" [ref=f6e47]
+            - columnheader "Email" [ref=f6e48]
+            - columnheader "Role" [ref=f6e49]
+            - columnheader "Bergabung" [ref=f6e50]
+        - rowgroup [ref=f6e51]:
+          - row [ref=f6e52]:
+            - cell "1" [ref=f6e53]
+            - cell " Budi Santoso" [ref=f6e54]:
+              - generic [ref=f6e55]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e56]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e57]: 
+            - cell "User" [ref=f6e58]
+            - cell "2026-11-24 00:39:21" [ref=f6e60]
+          - row [ref=f6e61]:
+            - cell "2" [ref=f6e62]
+            - cell " Budi Santoso" [ref=f6e63]:
+              - generic [ref=f6e64]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e65]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e66]: 
+            - cell "User" [ref=f6e67]
+            - cell "2026-11-24 00:31:02" [ref=f6e69]
+          - row [ref=f6e70]:
+            - cell "3" [ref=f6e71]
+            - cell " Administrator ISA" [ref=f6e72]:
+              - generic [ref=f6e73]: 
+              - text: Administrator ISA
+            - cell "ad***@example.com " [ref=f6e74]:
+              - text: ad***@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e75]: 
+            - cell "Admin" [ref=f6e76]
+            - cell "2026-11-24 00:25:41" [ref=f6e78]
+          - row [ref=f6e79]:
+            - cell "4" [ref=f6e80]
+            - cell " User Pengguna" [ref=f6e81]:
+              - generic [ref=f6e82]: 
+              - text: User Pengguna
+            - cell "us***@example.com " [ref=f6e83]:
+              - text: us***@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e84]: 
+            - cell "User" [ref=f6e85]
+            - cell "2026-11-24 00:25:41" [ref=f6e87]
+          - row [ref=f6e88]:
+            - cell "5" [ref=f6e89]
+            - cell " Budi Santoso" [ref=f6e90]:
+              - generic [ref=f6e91]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e92]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e93]: 
+            - cell "User" [ref=f6e94]
+            - cell "2026-11-24 00:09:57" [ref=f6e96]
+          - row [ref=f6e97]:
+            - cell "6" [ref=f6e98]
+            - cell " Budi Santoso" [ref=f6e99]:
+              - generic [ref=f6e100]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e101]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e102]: 
+            - cell "User" [ref=f6e103]
+            - cell "2026-11-24 00:09:27" [ref=f6e105]
+          - row [ref=f6e106]:
+            - cell "7" [ref=f6e107]
+            - cell " Budi Santoso" [ref=f6e108]:
+              - generic [ref=f6e109]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e110]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e111]: 
+            - cell "User" [ref=f6e112]
+            - cell "2026-11-23 23:14:15" [ref=f6e114]
+          - row [ref=f6e115]:
+            - cell "8" [ref=f6e116]
+            - cell " Budi Santoso" [ref=f6e117]:
+              - generic [ref=f6e118]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e119]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e120]: 
+            - cell "User" [ref=f6e121]
+            - cell "2026-11-23 23:11:52" [ref=f6e123]
+          - row [ref=f6e124]:
+            - cell "9" [ref=f6e125]
+            - cell " Budi Santoso" [ref=f6e126]:
+              - generic [ref=f6e127]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e128]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e129]: 
+            - cell "User" [ref=f6e130]
+            - cell "2026-11-23 23:07:59" [ref=f6e132]
+          - row [ref=f6e133]:
+            - cell "10" [ref=f6e134]
+            - cell " Budi Santoso" [ref=f6e135]:
+              - generic [ref=f6e136]: 
+              - text: Budi Santoso
+            - cell "te******************@example.com " [ref=f6e137]:
+              - text: te******************@example.com
+              - generic "Email disensor untuk keamanan" [ref=f6e138]: 
+            - cell "User" [ref=f6e139]
+            - cell "2026-11-23 23:03:37" [ref=f6e141]
+          - row [ref=f6e142]:
+            - cell "11" [ref=f6e143]
+            - cell " Valentino Fittivaldi" [ref=f6e144]:
+              - generic [ref=f6e145]: 
+              - text: Valentino Fittivaldi
+            - cell "le****@gmail.com " [ref=f6e146]:
+              - text: le****@gmail.com
+              - generic "Email disensor untuk keamanan" [ref=f6e147]: 
+            - cell "User" [ref=f6e148]
+            - cell "2026-11-23 17:14:01" [ref=f6e150]
+          - row [ref=f6e151]:
+            - cell "12" [ref=f6e152]
+            - cell " Christopher Albert" [ref=f6e153]:
+              - generic [ref=f6e154]: 
+              - text: Christopher Albert
+            - cell "ub***@gmail.com " [ref=f6e155]:
+              - text: ub***@gmail.com
+              - generic "Email disensor untuk keamanan" [ref=f6e156]: 
+            - cell "User" [ref=f6e157]
+            - cell "2026-11-23 17:14:01" [ref=f6e159]
+          - row [ref=f6e160]:
+            - cell "13" [ref=f6e161]
+            - cell " Administrator" [ref=f6e162]:
+              - generic [ref=f6e163]: 
+              - text: Administrator
+            - cell "ad***@securefilesharing.local " [ref=f6e164]:
+              - text: ad***@securefilesharing.local
+              - generic "Email disensor untuk keamanan" [ref=f6e165]: 
+            - cell "Admin" [ref=f6e166]
+            - cell "2026-11-23 17:14:01" [ref=f6e168]
+    - generic [ref=f6e169]:
+      - heading " Semua File" [level=5] [ref=f6e170]:
+        - generic [ref=f6e171]: 
+        - text: Semua File
+      - table [ref=f6e173]:
+        - rowgroup [ref=f6e174]:
+          - row [ref=f6e175]:
+            - columnheader "#" [ref=f6e176]
+            - columnheader "Nama File" [ref=f6e177]
+            - columnheader "Pemilik" [ref=f6e178]
+            - columnheader "Hash SHA-256" [ref=f6e179]
+            - columnheader "Tanggal Upload" [ref=f6e180]
+            - columnheader "Aksi" [ref=f6e181]
+        - rowgroup [ref=f6e182]:
+          - row [ref=f6e183]:
+            - cell "1" [ref=f6e184]
+            - cell " sample_doc.txt 8dddd876********.enc" [ref=f6e185]:
+              - generic [ref=f6e186]: 
+              - text: sample_doc.txt 8dddd876********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e187]
+            - cell "bef287****7e9c " [ref=f6e189]:
+              - code [ref=f6e190]:
+                - text: bef287****7e9c
+                - generic "Hash disensor - Data Masking" [ref=f6e191]: 
+            - cell "2026-11-24 00:39:59" [ref=f6e192]
+            - cell [ref=f6e193]:
+              - link "" [ref=f6e194] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/52
+              - link "" [ref=f6e196] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/52
+          - row [ref=f6e198]:
+            - cell "2" [ref=f6e199]
+            - cell " sample_doc.txt ac309ce8********.enc" [ref=f6e200]:
+              - generic [ref=f6e201]: 
+              - text: sample_doc.txt ac309ce8********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e202]
+            - cell "171b11****96dc " [ref=f6e204]:
+              - code [ref=f6e205]:
+                - text: 171b11****96dc
+                - generic "Hash disensor - Data Masking" [ref=f6e206]: 
+            - cell "2026-11-24 00:39:58" [ref=f6e207]
+            - cell [ref=f6e208]:
+              - link "" [ref=f6e209] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/51
+              - link "" [ref=f6e211] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/51
+          - row [ref=f6e213]:
+            - cell "3" [ref=f6e214]
+            - cell " sample_doc.txt e455a9a1********.enc" [ref=f6e215]:
+              - generic [ref=f6e216]: 
+              - text: sample_doc.txt e455a9a1********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e217]
+            - cell "3fe51f****115c " [ref=f6e219]:
+              - code [ref=f6e220]:
+                - text: 3fe51f****115c
+                - generic "Hash disensor - Data Masking" [ref=f6e221]: 
+            - cell "2026-11-24 00:39:47" [ref=f6e222]
+            - cell [ref=f6e223]:
+              - link "" [ref=f6e224] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/48
+              - link "" [ref=f6e226] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/48
+          - row [ref=f6e228]:
+            - cell "4" [ref=f6e229]
+            - cell " sample_doc.txt a08e5540********.enc" [ref=f6e230]:
+              - generic [ref=f6e231]: 
+              - text: sample_doc.txt a08e5540********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e232]
+            - cell "a32e6f****d0b9 " [ref=f6e234]:
+              - code [ref=f6e235]:
+                - text: a32e6f****d0b9
+                - generic "Hash disensor - Data Masking" [ref=f6e236]: 
+            - cell "2026-11-24 00:39:46" [ref=f6e237]
+            - cell [ref=f6e238]:
+              - link "" [ref=f6e239] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/47
+              - link "" [ref=f6e241] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/47
+          - row [ref=f6e243]:
+            - cell "5" [ref=f6e244]
+            - cell " sample_doc.txt 3a0f13a2********.enc" [ref=f6e245]:
+              - generic [ref=f6e246]: 
+              - text: sample_doc.txt 3a0f13a2********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e247]
+            - cell "eab3cd****3dbc " [ref=f6e249]:
+              - code [ref=f6e250]:
+                - text: eab3cd****3dbc
+                - generic "Hash disensor - Data Masking" [ref=f6e251]: 
+            - cell "2026-11-24 00:39:45" [ref=f6e252]
+            - cell [ref=f6e253]:
+              - link "" [ref=f6e254] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/46
+              - link "" [ref=f6e256] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/46
+          - row [ref=f6e258]:
+            - cell "6" [ref=f6e259]
+            - cell " sample_doc.txt 06563720********.enc" [ref=f6e260]:
+              - generic [ref=f6e261]: 
+              - text: sample_doc.txt 06563720********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e262]
+            - cell "e1bc4e****6148 " [ref=f6e264]:
+              - code [ref=f6e265]:
+                - text: e1bc4e****6148
+                - generic "Hash disensor - Data Masking" [ref=f6e266]: 
+            - cell "2026-11-24 00:39:43" [ref=f6e267]
+            - cell [ref=f6e268]:
+              - link "" [ref=f6e269] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/45
+              - link "" [ref=f6e271] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/45
+          - row [ref=f6e273]:
+            - cell "7" [ref=f6e274]
+            - cell " exploit_test.phtml c39662f8********.enc" [ref=f6e275]:
+              - generic [ref=f6e276]: 
+              - text: exploit_test.phtml c39662f8********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e277]
+            - cell "6d6f6a****9107 " [ref=f6e279]:
+              - code [ref=f6e280]:
+                - text: 6d6f6a****9107
+                - generic "Hash disensor - Data Masking" [ref=f6e281]: 
+            - cell "2026-11-24 00:39:38" [ref=f6e282]
+            - cell [ref=f6e283]:
+              - link "" [ref=f6e284] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/44
+              - link "" [ref=f6e286] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/44
+          - row [ref=f6e288]:
+            - cell "8" [ref=f6e289]
+            - cell " sample_doc.txt 2f2cb046********.enc" [ref=f6e290]:
+              - generic [ref=f6e291]: 
+              - text: sample_doc.txt 2f2cb046********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e292]
+            - cell "48a440****96a5 " [ref=f6e294]:
+              - code [ref=f6e295]:
+                - text: 48a440****96a5
+                - generic "Hash disensor - Data Masking" [ref=f6e296]: 
+            - cell "2026-11-24 00:39:36" [ref=f6e297]
+            - cell [ref=f6e298]:
+              - link "" [ref=f6e299] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/43
+              - link "" [ref=f6e301] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/43
+          - row [ref=f6e303]:
+            - cell "9" [ref=f6e304]
+            - cell " sample_doc.txt 442c2f8c********.enc" [ref=f6e305]:
+              - generic [ref=f6e306]: 
+              - text: sample_doc.txt 442c2f8c********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e307]
+            - cell "63e291****f4b9 " [ref=f6e309]:
+              - code [ref=f6e310]:
+                - text: 63e291****f4b9
+                - generic "Hash disensor - Data Masking" [ref=f6e311]: 
+            - cell "2026-11-24 00:39:03" [ref=f6e312]
+            - cell [ref=f6e313]:
+              - link "" [ref=f6e314] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/42
+              - link "" [ref=f6e316] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/42
+          - row [ref=f6e318]:
+            - cell "10" [ref=f6e319]
+            - cell " sample_doc.txt f84aaf10********.enc" [ref=f6e320]:
+              - generic [ref=f6e321]: 
+              - text: sample_doc.txt f84aaf10********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e322]
+            - cell "2239ee****ce67 " [ref=f6e324]:
+              - code [ref=f6e325]:
+                - text: 2239ee****ce67
+                - generic "Hash disensor - Data Masking" [ref=f6e326]: 
+            - cell "2026-11-24 00:39:02" [ref=f6e327]
+            - cell [ref=f6e328]:
+              - link "" [ref=f6e329] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/41
+              - link "" [ref=f6e331] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/41
+          - row [ref=f6e333]:
+            - cell "11" [ref=f6e334]
+            - cell " sample_doc.txt ee208f15********.enc" [ref=f6e335]:
+              - generic [ref=f6e336]: 
+              - text: sample_doc.txt ee208f15********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e337]
+            - cell "23db8a****668a " [ref=f6e339]:
+              - code [ref=f6e340]:
+                - text: 23db8a****668a
+                - generic "Hash disensor - Data Masking" [ref=f6e341]: 
+            - cell "2026-11-24 00:38:26" [ref=f6e342]
+            - cell [ref=f6e343]:
+              - link "" [ref=f6e344] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/38
+              - link "" [ref=f6e346] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/38
+          - row [ref=f6e348]:
+            - cell "12" [ref=f6e349]
+            - cell " sample_doc.txt dfc8aa5c********.enc" [ref=f6e350]:
+              - generic [ref=f6e351]: 
+              - text: sample_doc.txt dfc8aa5c********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e352]
+            - cell "bb4674****6246 " [ref=f6e354]:
+              - code [ref=f6e355]:
+                - text: bb4674****6246
+                - generic "Hash disensor - Data Masking" [ref=f6e356]: 
+            - cell "2026-11-24 00:38:24" [ref=f6e357]
+            - cell [ref=f6e358]:
+              - link "" [ref=f6e359] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/37
+              - link "" [ref=f6e361] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/37
+          - row [ref=f6e363]:
+            - cell "13" [ref=f6e364]
+            - cell " sample_doc.txt 80b407ea********.enc" [ref=f6e365]:
+              - generic [ref=f6e366]: 
+              - text: sample_doc.txt 80b407ea********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e367]
+            - cell "7796bd****02c0 " [ref=f6e369]:
+              - code [ref=f6e370]:
+                - text: 7796bd****02c0
+                - generic "Hash disensor - Data Masking" [ref=f6e371]: 
+            - cell "2026-11-24 00:34:28" [ref=f6e372]
+            - cell [ref=f6e373]:
+              - link "" [ref=f6e374] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/36
+              - link "" [ref=f6e376] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/36
+          - row [ref=f6e378]:
+            - cell "14" [ref=f6e379]
+            - cell " sample_doc.txt 4df74296********.enc" [ref=f6e380]:
+              - generic [ref=f6e381]: 
+              - text: sample_doc.txt 4df74296********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e382]
+            - cell "8efade****c5a2 " [ref=f6e384]:
+              - code [ref=f6e385]:
+                - text: 8efade****c5a2
+                - generic "Hash disensor - Data Masking" [ref=f6e386]: 
+            - cell "2026-11-24 00:33:57" [ref=f6e387]
+            - cell [ref=f6e388]:
+              - link "" [ref=f6e389] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/35
+              - link "" [ref=f6e391] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/35
+          - row [ref=f6e393]:
+            - cell "15" [ref=f6e394]
+            - cell " sample_doc.txt 195712e4********.enc" [ref=f6e395]:
+              - generic [ref=f6e396]: 
+              - text: sample_doc.txt 195712e4********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e397]
+            - cell "af5247****98a7 " [ref=f6e399]:
+              - code [ref=f6e400]:
+                - text: af5247****98a7
+                - generic "Hash disensor - Data Masking" [ref=f6e401]: 
+            - cell "2026-11-24 00:33:09" [ref=f6e402]
+            - cell [ref=f6e403]:
+              - link "" [ref=f6e404] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/34
+              - link "" [ref=f6e406] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/34
+          - row [ref=f6e408]:
+            - cell "16" [ref=f6e409]
+            - cell " sample_doc.txt 1d8f593d********.enc" [ref=f6e410]:
+              - generic [ref=f6e411]: 
+              - text: sample_doc.txt 1d8f593d********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e412]
+            - cell "ad26dc****1471 " [ref=f6e414]:
+              - code [ref=f6e415]:
+                - text: ad26dc****1471
+                - generic "Hash disensor - Data Masking" [ref=f6e416]: 
+            - cell "2026-11-24 00:33:02" [ref=f6e417]
+            - cell [ref=f6e418]:
+              - link "" [ref=f6e419] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/33
+              - link "" [ref=f6e421] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/33
+          - row [ref=f6e423]:
+            - cell "17" [ref=f6e424]
+            - cell " sample_doc.txt 27d28c09********.enc" [ref=f6e425]:
+              - generic [ref=f6e426]: 
+              - text: sample_doc.txt 27d28c09********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e427]
+            - cell "5bf752****ba93 " [ref=f6e429]:
+              - code [ref=f6e430]:
+                - text: 5bf752****ba93
+                - generic "Hash disensor - Data Masking" [ref=f6e431]: 
+            - cell "2026-11-24 00:32:09" [ref=f6e432]
+            - cell [ref=f6e433]:
+              - link "" [ref=f6e434] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/32
+              - link "" [ref=f6e436] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/32
+          - row [ref=f6e438]:
+            - cell "18" [ref=f6e439]
+            - cell " sample_doc.txt 6bf16f30********.enc" [ref=f6e440]:
+              - generic [ref=f6e441]: 
+              - text: sample_doc.txt 6bf16f30********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e442]
+            - cell "e8b7e5****f805 " [ref=f6e444]:
+              - code [ref=f6e445]:
+                - text: e8b7e5****f805
+                - generic "Hash disensor - Data Masking" [ref=f6e446]: 
+            - cell "2026-11-24 00:32:07" [ref=f6e447]
+            - cell [ref=f6e448]:
+              - link "" [ref=f6e449] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/31
+              - link "" [ref=f6e451] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/31
+          - row [ref=f6e453]:
+            - cell "19" [ref=f6e454]
+            - cell " sample_doc.txt 07552502********.enc" [ref=f6e455]:
+              - generic [ref=f6e456]: 
+              - text: sample_doc.txt 07552502********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e457]
+            - cell "82afaf****3576 " [ref=f6e459]:
+              - code [ref=f6e460]:
+                - text: 82afaf****3576
+                - generic "Hash disensor - Data Masking" [ref=f6e461]: 
+            - cell "2026-11-24 00:31:33" [ref=f6e462]
+            - cell [ref=f6e463]:
+              - link "" [ref=f6e464] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/28
+              - link "" [ref=f6e466] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/28
+          - row [ref=f6e468]:
+            - cell "20" [ref=f6e469]
+            - cell " sample_doc.txt ec3fa5b5********.enc" [ref=f6e470]:
+              - generic [ref=f6e471]: 
+              - text: sample_doc.txt ec3fa5b5********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e472]
+            - cell "64953d****fb74 " [ref=f6e474]:
+              - code [ref=f6e475]:
+                - text: 64953d****fb74
+                - generic "Hash disensor - Data Masking" [ref=f6e476]: 
+            - cell "2026-11-24 00:31:26" [ref=f6e477]
+            - cell [ref=f6e478]:
+              - link "" [ref=f6e479] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/27
+              - link "" [ref=f6e481] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/27
+          - row [ref=f6e483]:
+            - cell "21" [ref=f6e484]
+            - cell " sample_doc.txt b209a31f********.enc" [ref=f6e485]:
+              - generic [ref=f6e486]: 
+              - text: sample_doc.txt b209a31f********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e487]
+            - cell "189d90****35af " [ref=f6e489]:
+              - code [ref=f6e490]:
+                - text: 189d90****35af
+                - generic "Hash disensor - Data Masking" [ref=f6e491]: 
+            - cell "2026-11-24 00:31:25" [ref=f6e492]
+            - cell [ref=f6e493]:
+              - link "" [ref=f6e494] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/26
+              - link "" [ref=f6e496] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/26
+          - row [ref=f6e498]:
+            - cell "22" [ref=f6e499]
+            - cell " sample_doc.txt 7e590fce********.enc" [ref=f6e500]:
+              - generic [ref=f6e501]: 
+              - text: sample_doc.txt 7e590fce********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e502]
+            - cell "25f810****71a9 " [ref=f6e504]:
+              - code [ref=f6e505]:
+                - text: 25f810****71a9
+                - generic "Hash disensor - Data Masking" [ref=f6e506]: 
+            - cell "2026-11-24 00:31:23" [ref=f6e507]
+            - cell [ref=f6e508]:
+              - link "" [ref=f6e509] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/25
+              - link "" [ref=f6e511] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/25
+          - row [ref=f6e513]:
+            - cell "23" [ref=f6e514]
+            - cell " exploit_test.phtml 67c62088********.enc" [ref=f6e515]:
+              - generic [ref=f6e516]: 
+              - text: exploit_test.phtml 67c62088********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e517]
+            - cell "632fad****944f " [ref=f6e519]:
+              - code [ref=f6e520]:
+                - text: 632fad****944f
+                - generic "Hash disensor - Data Masking" [ref=f6e521]: 
+            - cell "2026-11-24 00:31:18" [ref=f6e522]
+            - cell [ref=f6e523]:
+              - link "" [ref=f6e524] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/24
+              - link "" [ref=f6e526] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/24
+          - row [ref=f6e528]:
+            - cell "24" [ref=f6e529]
+            - cell " sample_doc.txt 6353454e********.enc" [ref=f6e530]:
+              - generic [ref=f6e531]: 
+              - text: sample_doc.txt 6353454e********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e532]
+            - cell "01cd63****16b7 " [ref=f6e534]:
+              - code [ref=f6e535]:
+                - text: 01cd63****16b7
+                - generic "Hash disensor - Data Masking" [ref=f6e536]: 
+            - cell "2026-11-24 00:31:16" [ref=f6e537]
+            - cell [ref=f6e538]:
+              - link "" [ref=f6e539] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/23
+              - link "" [ref=f6e541] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/23
+          - row [ref=f6e543]:
+            - cell "25" [ref=f6e544]
+            - cell " sample_doc.txt 8a003b7b********.enc" [ref=f6e545]:
+              - generic [ref=f6e546]: 
+              - text: sample_doc.txt 8a003b7b********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e547]
+            - cell "0bc598****cde8 " [ref=f6e549]:
+              - code [ref=f6e550]:
+                - text: 0bc598****cde8
+                - generic "Hash disensor - Data Masking" [ref=f6e551]: 
+            - cell "2026-11-24 00:29:42" [ref=f6e552]
+            - cell [ref=f6e553]:
+              - link "" [ref=f6e554] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/22
+              - link "" [ref=f6e556] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/22
+          - row [ref=f6e558]:
+            - cell "26" [ref=f6e559]
+            - cell " sample_doc.txt 01d25b25********.enc" [ref=f6e560]:
+              - generic [ref=f6e561]: 
+              - text: sample_doc.txt 01d25b25********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e562]
+            - cell "1d2869****8997 " [ref=f6e564]:
+              - code [ref=f6e565]:
+                - text: 1d2869****8997
+                - generic "Hash disensor - Data Masking" [ref=f6e566]: 
+            - cell "2026-11-24 00:29:11" [ref=f6e567]
+            - cell [ref=f6e568]:
+              - link "" [ref=f6e569] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/21
+              - link "" [ref=f6e571] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/21
+          - row [ref=f6e573]:
+            - cell "27" [ref=f6e574]
+            - cell " exploit_test.phtml a2e040f7********.enc" [ref=f6e575]:
+              - generic [ref=f6e576]: 
+              - text: exploit_test.phtml a2e040f7********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e577]
+            - cell "c75573****1090 " [ref=f6e579]:
+              - code [ref=f6e580]:
+                - text: c75573****1090
+                - generic "Hash disensor - Data Masking" [ref=f6e581]: 
+            - cell "2026-11-24 00:28:50" [ref=f6e582]
+            - cell [ref=f6e583]:
+              - link "" [ref=f6e584] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/20
+              - link "" [ref=f6e586] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/20
+          - row [ref=f6e588]:
+            - cell "28" [ref=f6e589]
+            - cell " sample_doc.txt 323c0d0e********.enc" [ref=f6e590]:
+              - generic [ref=f6e591]: 
+              - text: sample_doc.txt 323c0d0e********.enc
+            - cell "User Pengguna us***@example.com" [ref=f6e592]
+            - cell "8de86c****9f4f " [ref=f6e594]:
+              - code [ref=f6e595]:
+                - text: 8de86c****9f4f
+                - generic "Hash disensor - Data Masking" [ref=f6e596]: 
+            - cell "2026-11-24 00:28:47" [ref=f6e597]
+            - cell [ref=f6e598]:
+              - link "" [ref=f6e599] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/19
+              - link "" [ref=f6e601] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/19
+          - row [ref=f6e603]:
+            - cell "29" [ref=f6e604]
+            - cell " sample_doc.txt 9f1986eb********.enc" [ref=f6e605]:
+              - generic [ref=f6e606]: 
+              - text: sample_doc.txt 9f1986eb********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e607]
+            - cell "d71849****8f02 " [ref=f6e609]:
+              - code [ref=f6e610]:
+                - text: d71849****8f02
+                - generic "Hash disensor - Data Masking" [ref=f6e611]: 
+            - cell "2026-11-23 23:14:39" [ref=f6e612]
+            - cell [ref=f6e613]:
+              - link "" [ref=f6e614] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/18
+              - link "" [ref=f6e616] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/18
+          - row [ref=f6e618]:
+            - cell "30" [ref=f6e619]
+            - cell " sample_doc.txt 44f13265********.enc" [ref=f6e620]:
+              - generic [ref=f6e621]: 
+              - text: sample_doc.txt 44f13265********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e622]
+            - cell "8aabd5****9d99 " [ref=f6e624]:
+              - code [ref=f6e625]:
+                - text: 8aabd5****9d99
+                - generic "Hash disensor - Data Masking" [ref=f6e626]: 
+            - cell "2026-11-23 23:14:32" [ref=f6e627]
+            - cell [ref=f6e628]:
+              - link "" [ref=f6e629] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/16
+              - link "" [ref=f6e631] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/16
+          - row [ref=f6e633]:
+            - cell "31" [ref=f6e634]
+            - cell " sample_doc.txt 72ccd0eb********.enc" [ref=f6e635]:
+              - generic [ref=f6e636]: 
+              - text: sample_doc.txt 72ccd0eb********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e637]
+            - cell "8169e7****fd91 " [ref=f6e639]:
+              - code [ref=f6e640]:
+                - text: 8169e7****fd91
+                - generic "Hash disensor - Data Masking" [ref=f6e641]: 
+            - cell "2026-11-23 23:14:31" [ref=f6e642]
+            - cell [ref=f6e643]:
+              - link "" [ref=f6e644] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/15
+              - link "" [ref=f6e646] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/15
+          - row [ref=f6e648]:
+            - cell "32" [ref=f6e649]
+            - cell " sample_doc.txt b7de5b13********.enc" [ref=f6e650]:
+              - generic [ref=f6e651]: 
+              - text: sample_doc.txt b7de5b13********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e652]
+            - cell "c76ff5****e626 " [ref=f6e654]:
+              - code [ref=f6e655]:
+                - text: c76ff5****e626
+                - generic "Hash disensor - Data Masking" [ref=f6e656]: 
+            - cell "2026-11-23 23:14:29" [ref=f6e657]
+            - cell [ref=f6e658]:
+              - link "" [ref=f6e659] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/14
+              - link "" [ref=f6e661] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/14
+          - row [ref=f6e663]:
+            - cell "33" [ref=f6e664]
+            - cell " sample_doc.txt e48325ed********.enc" [ref=f6e665]:
+              - generic [ref=f6e666]: 
+              - text: sample_doc.txt e48325ed********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e667]
+            - cell "2e7b16****d71d " [ref=f6e669]:
+              - code [ref=f6e670]:
+                - text: 2e7b16****d71d
+                - generic "Hash disensor - Data Masking" [ref=f6e671]: 
+            - cell "2026-11-23 23:14:25" [ref=f6e672]
+            - cell [ref=f6e673]:
+              - link "" [ref=f6e674] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/13
+              - link "" [ref=f6e676] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/13
+          - row [ref=f6e678]:
+            - cell "34" [ref=f6e679]
+            - cell " sample_doc.txt adc3292c********.enc" [ref=f6e680]:
+              - generic [ref=f6e681]: 
+              - text: sample_doc.txt adc3292c********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e682]
+            - cell "b76fa5****c521 " [ref=f6e684]:
+              - code [ref=f6e685]:
+                - text: b76fa5****c521
+                - generic "Hash disensor - Data Masking" [ref=f6e686]: 
+            - cell "2026-11-23 23:12:17" [ref=f6e687]
+            - cell [ref=f6e688]:
+              - link "" [ref=f6e689] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/12
+              - link "" [ref=f6e691] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/12
+          - row [ref=f6e693]:
+            - cell "35" [ref=f6e694]
+            - cell " sample_doc.txt c45eb6aa********.enc" [ref=f6e695]:
+              - generic [ref=f6e696]: 
+              - text: sample_doc.txt c45eb6aa********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e697]
+            - cell "f1af90****02c1 " [ref=f6e699]:
+              - code [ref=f6e700]:
+                - text: f1af90****02c1
+                - generic "Hash disensor - Data Masking" [ref=f6e701]: 
+            - cell "2026-11-23 23:12:10" [ref=f6e702]
+            - cell [ref=f6e703]:
+              - link "" [ref=f6e704] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/10
+              - link "" [ref=f6e706] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/10
+          - row [ref=f6e708]:
+            - cell "36" [ref=f6e709]
+            - cell " sample_doc.txt 38ffd01b********.enc" [ref=f6e710]:
+              - generic [ref=f6e711]: 
+              - text: sample_doc.txt 38ffd01b********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e712]
+            - cell "9458d5****17a7 " [ref=f6e714]:
+              - code [ref=f6e715]:
+                - text: 9458d5****17a7
+                - generic "Hash disensor - Data Masking" [ref=f6e716]: 
+            - cell "2026-11-23 23:12:09" [ref=f6e717]
+            - cell [ref=f6e718]:
+              - link "" [ref=f6e719] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/9
+              - link "" [ref=f6e721] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/9
+          - row [ref=f6e723]:
+            - cell "37" [ref=f6e724]
+            - cell " sample_doc.txt ea55c00f********.enc" [ref=f6e725]:
+              - generic [ref=f6e726]: 
+              - text: sample_doc.txt ea55c00f********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e727]
+            - cell "33eb1e****859b " [ref=f6e729]:
+              - code [ref=f6e730]:
+                - text: 33eb1e****859b
+                - generic "Hash disensor - Data Masking" [ref=f6e731]: 
+            - cell "2026-11-23 23:12:07" [ref=f6e732]
+            - cell [ref=f6e733]:
+              - link "" [ref=f6e734] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/8
+              - link "" [ref=f6e736] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/8
+          - row [ref=f6e738]:
+            - cell "38" [ref=f6e739]
+            - cell " sample_doc.txt 0e9ed432********.enc" [ref=f6e740]:
+              - generic [ref=f6e741]: 
+              - text: sample_doc.txt 0e9ed432********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e742]
+            - cell "371fef****5485 " [ref=f6e744]:
+              - code [ref=f6e745]:
+                - text: 371fef****5485
+                - generic "Hash disensor - Data Masking" [ref=f6e746]: 
+            - cell "2026-11-23 23:12:04" [ref=f6e747]
+            - cell [ref=f6e748]:
+              - link "" [ref=f6e749] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/7
+              - link "" [ref=f6e751] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/7
+          - row [ref=f6e753]:
+            - cell "39" [ref=f6e754]
+            - cell " sample_doc.txt 8027a84e********.enc" [ref=f6e755]:
+              - generic [ref=f6e756]: 
+              - text: sample_doc.txt 8027a84e********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e757]
+            - cell "866053****8c95 " [ref=f6e759]:
+              - code [ref=f6e760]:
+                - text: 866053****8c95
+                - generic "Hash disensor - Data Masking" [ref=f6e761]: 
+            - cell "2026-11-23 23:03:41" [ref=f6e762]
+            - cell [ref=f6e763]:
+              - link "" [ref=f6e764] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/6
+              - link "" [ref=f6e766] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/6
+          - row [ref=f6e768]:
+            - cell "40" [ref=f6e769]
+            - cell " sample_doc.txt d49d9e5b********.enc" [ref=f6e770]:
+              - generic [ref=f6e771]: 
+              - text: sample_doc.txt d49d9e5b********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e772]
+            - cell "0eb40d****f4ca " [ref=f6e774]:
+              - code [ref=f6e775]:
+                - text: 0eb40d****f4ca
+                - generic "Hash disensor - Data Masking" [ref=f6e776]: 
+            - cell "2026-11-23 23:03:38" [ref=f6e777]
+            - cell [ref=f6e778]:
+              - link "" [ref=f6e779] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/2
+              - link "" [ref=f6e781] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/2
+          - row [ref=f6e783]:
+            - cell "41" [ref=f6e784]
+            - cell " sample_doc.txt 0f388aaf********.enc" [ref=f6e785]:
+              - generic [ref=f6e786]: 
+              - text: sample_doc.txt 0f388aaf********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e787]
+            - cell "59b699****4942 " [ref=f6e789]:
+              - code [ref=f6e790]:
+                - text: 59b699****4942
+                - generic "Hash disensor - Data Masking" [ref=f6e791]: 
+            - cell "2026-11-23 23:03:38" [ref=f6e792]
+            - cell [ref=f6e793]:
+              - link "" [ref=f6e794] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/5
+              - link "" [ref=f6e796] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/5
+          - row [ref=f6e798]:
+            - cell "42" [ref=f6e799]
+            - cell " sample_doc.txt 2d989689********.enc" [ref=f6e800]:
+              - generic [ref=f6e801]: 
+              - text: sample_doc.txt 2d989689********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e802]
+            - cell "7f871a****b3be " [ref=f6e804]:
+              - code [ref=f6e805]:
+                - text: 7f871a****b3be
+                - generic "Hash disensor - Data Masking" [ref=f6e806]: 
+            - cell "2026-11-23 23:03:38" [ref=f6e807]
+            - cell [ref=f6e808]:
+              - link "" [ref=f6e809] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/3
+              - link "" [ref=f6e811] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/3
+          - row [ref=f6e813]:
+            - cell "43" [ref=f6e814]
+            - cell " sample_doc.txt 682cf5b9********.enc" [ref=f6e815]:
+              - generic [ref=f6e816]: 
+              - text: sample_doc.txt 682cf5b9********.enc
+            - cell "Christopher Albert ub***@gmail.com" [ref=f6e817]
+            - cell "94b43c****0340 " [ref=f6e819]:
+              - code [ref=f6e820]:
+                - text: 94b43c****0340
+                - generic "Hash disensor - Data Masking" [ref=f6e821]: 
+            - cell "2026-11-23 23:03:38" [ref=f6e822]
+            - cell [ref=f6e823]:
+              - link "" [ref=f6e824] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/download/4
+              - link "" [ref=f6e826] [cursor=pointer]:
+                - /url: http://127.0.0.1:8000/filehandler/delete/4
+    - generic [ref=f6e828]:
+      - heading " Security Logs" [level=5] [ref=f6e829]:
+        - generic [ref=f6e830]: 
+        - text: Security Logs
+      - table [ref=f6e832]:
+        - rowgroup [ref=f6e833]:
+          - row [ref=f6e834]:
+            - columnheader "Waktu" [ref=f6e835]
+            - columnheader "Event" [ref=f6e836]
+            - columnheader "Detail" [ref=f6e837]
+            - columnheader "IP Address" [ref=f6e838]
+            - columnheader "User" [ref=f6e839]
+        - rowgroup
+  - contentinfo [ref=f6e840]:
+    - generic [ref=f6e841]:
+      - generic [ref=f6e842]: 
+      - text: Pria Surabaya's Secure File Sharing © 2026 -- SECURE FILE SHARING SYSTEM | INFORMATION SECURITY AND ASSURANCE UNIVERSITAS SURABAYA
+  - text:   
+```
+
+# Test source
+
+```ts
+  1  | // =============================================================================
+  2  | // MODUL UJI 7: Panel Administrator & Least Privilege (Admin Panel & Security)
+  3  | // File       : tests/07_admin_and_security.spec.js
+  4  | // Deskripsi  : Menguji hak akses admin, data masking, serta mengekspos cacat
+  5  | //              antarmuka di mana tombol download admin memicu fatal crash die().
+  6  | // =============================================================================
+  7  | 
+  8  | const { test, expect } = require('@playwright/test');
+  9  | const path = require('path');
+  10 | const { resetLoginAttempts, seedDefaultUsers } = require('./helpers/db');
+  11 | 
+  12 | test.describe('Fitur 7: Panel Administrator, Least Privilege & Data Masking', () => {
+  13 | 
+  14 |   test.beforeEach(async ({ page }) => {
+  15 |     resetLoginAttempts();
+  16 |     seedDefaultUsers();
+  17 |     // 1. Pastikan user biasa mengunggah file terlebih dahulu
+  18 |     await page.goto('/auth/login');
+  19 |     await page.fill('input[name="email"]', 'user@example.com');
+  20 |     await page.fill('input[name="password"]', 'password123');
+  21 |     await page.click('button[type="submit"]');
+  22 |     await page.waitForURL(/.*dashboard/);
+  23 | 
+  24 |     await page.goto('/filehandler/upload');
+  25 |     const filePath = path.join(__dirname, 'fixtures', 'sample_doc.txt');
+  26 |     await page.setInputFiles('input[type="file"]', filePath);
+  27 |     await page.click('button[type="submit"]');
+  28 |     await page.waitForURL(/.*dashboard/);
+  29 | 
+  30 |     // 2. Logout dari user
+  31 |     await page.goto('/auth/logout');
+  32 | 
+  33 |     // 3. Login sebagai administrator
+  34 |     await page.goto('/auth/login');
+  35 |     await page.fill('input[name="email"]', 'admin@example.com');
+  36 |     await page.fill('input[name="password"]', 'password123');
+  37 |     await page.click('button[type="submit"]');
+  38 |     await page.waitForURL(/.*dashboard\/admin/);
+  39 |   });
+  40 | 
+  41 |   // TC-ADM-01: Admin Melihat Statistik & Data Masking (PASSED)
+  42 |   test('TC-ADM-01: Administrator berhasil masuk panel dan sistem menerapkan Data Masking', async ({ page }) => {
+  43 |     // 1. Verifikasi header Admin Panel
+  44 |     await expect(page.locator('h4')).toContainText('Admin Panel');
+  45 | 
+  46 |     // 2. Verifikasi Data Masking: Email pengguna disensor dengan bintang
+  47 |     const emailCell = page.locator('table').first().locator('tbody tr td').nth(2);
+  48 |     await expect(emailCell).toContainText('***');
+  49 |   });
+  50 | 
+  51 |   // TC-ADM-02: Pengujian Cacat UI & Logika - Tombol Download Admin Merusak Alur (EXPECTED FAIL / BROKEN)
+  52 |   test('TC-ADM-02 [UI DEFECT]: Antarmuka admin tidak boleh menyajikan tombol unduh yang memicu fatal error die()', async ({ page }) => {
+  53 |     // Skenario Mutu / Fungsional:
+  54 |     // Prinsip Least Privilege menyatakan admin tidak boleh mengunduh file user.
+  55 |     // Namun antarmuka di views/dashboard/admin.php baris 140 justru merender tombol hijau 'Download'!
+  56 |     // Ketika tombol itu diklik, sistem mengeksekusi die('Anda tidak boleh membaca file user!')
+  57 |     // yang membunuh aplikasi dan merusak pengalaman pengguna.
+  58 | 
+  59 |     // 1. Cari tombol download di tabel berkas admin
+  60 |     const adminDownloadBtn = page.locator('a.btn-success i.bi-download').first();
+  61 | 
+  62 |     // 2. Ekspektasi Mutu: Tombol unduh file user TIDAK BOLEH muncul pada antarmuka admin
+  63 |     // KONDISI AKTUAL (DEFECT): Tombol download tetap dirender dan jika diklik mematikan aplikasi!
+> 64 |     await expect(adminDownloadBtn).toHaveCount(0, { timeout: 3000 });
+     |                                    ^ Error: expect(locator).toHaveCount(expected) failed
+  65 |   });
+  66 | 
+  67 | });
+  68 | 
+```
