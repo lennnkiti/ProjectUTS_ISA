@@ -1,1 +1,0 @@
-CREATE TABLE korban_drop (id INT, nama VARCHAR(50));
