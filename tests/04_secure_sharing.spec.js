@@ -1,9 +1,12 @@
 const { test, expect } = require('@playwright/test');
+const { useModuleVideo } = require('./module-recorder');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
 test.describe('Modul 4: Secure File Sharing', () => {
+
+  const getPage = useModuleVideo(test, 'Modul_4_Secure_File_Sharing.webm');
 
   // Helper fungsi untuk mengeksekusi query database MySQL
   function runSql(sql) {
@@ -49,7 +52,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     return page.locator('table tbody tr', { hasText: fileName }).first();
   }
 
-  test('TC-SHARE-01: Generate shared link untuk file milik sendiri (Positif)', async ({ page }) => {
+  test('TC-SHARE-01: Generate shared link untuk file milik sendiri (Positif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file baru khusus untuk pengujian shared link
@@ -81,7 +85,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     expect(sharedUrl).toContain('/filehandler/shared/');
   });
 
-  test('TC-SHARE-02: Download file melalui shared link yang valid dan belum expired (Positif)', async ({ page }) => {
+  test('TC-SHARE-02: Download file melalui shared link yang valid dan belum expired (Positif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Siapkan file dengan isi spesifik dan buat shared link-nya
@@ -113,7 +118,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     expect(downloadedContent).toBe(originalContent);
   });
 
-  test('TC-SHARE-03: Akses shared link dengan token tidak valid / acak (Negatif)', async ({ page }) => {
+  test('TC-SHARE-03: Akses shared link dengan token tidak valid / acak (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // Akses URL shared link dengan token palsu/acak
@@ -124,7 +130,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     await expect(page.locator('h2')).toContainText('Link tidak valid!');
   });
 
-  test('TC-SHARE-04: Akses shared link yang sudah kedaluwarsa / expired (Negatif - Boundary)', async ({ page }) => {
+  test('TC-SHARE-04: Akses shared link yang sudah kedaluwarsa / expired (Negatif - Boundary)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file dan buat shared link
@@ -152,7 +159,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     await expect(page.locator('h2')).toContainText('Link sudah expired!');
   });
 
-  test('TC-SHARE-05: Generate shared link untuk file milik user lain (Negatif)', async ({ page }) => {
+  test('TC-SHARE-05: Generate shared link untuk file milik user lain (Negatif)', async () => {
+    const page = getPage();
     // Login sebagai User B (ubaya@gmail.com - iduser: 3)
     await loginUser(page, 'ubaya@gmail.com', '12345678');
 
@@ -164,7 +172,8 @@ test.describe('Modul 4: Secure File Sharing', () => {
     await expect(page.locator('body')).toContainText('File tidak ditemukan!');
   });
 
-  test('TC-SHARE-06: Akses shared link setelah file aslinya dihapus permanen (Negatif)', async ({ page }) => {
+  test('TC-SHARE-06: Akses shared link setelah file aslinya dihapus permanen (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file baru dan buat shared link

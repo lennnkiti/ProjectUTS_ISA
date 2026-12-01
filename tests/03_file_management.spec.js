@@ -1,9 +1,12 @@
 const { test, expect } = require('@playwright/test');
+const { useModuleVideo } = require('./module-recorder');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
 test.describe('Modul 3: File Management', () => {
+
+  const getPage = useModuleVideo(test, 'Modul_3_File_Management.webm');
 
   // Helper animasi mengetik karakter per karakter (keystroke visual)
   async function typeInput(page, selector, text, delay = 50) {
@@ -24,7 +27,8 @@ test.describe('Modul 3: File Management', () => {
 
   const uploadsDir = path.join(__dirname, '../public/uploads');
 
-  test('TC-FILE-01: Upload file valid dan terenkripsi otomatis (Positif)', async ({ page }) => {
+  test('TC-FILE-01: Upload file valid dan terenkripsi otomatis (Positif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Buka halaman upload file
@@ -65,7 +69,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-02: Upload file dengan ekstensi terlarang .php (Negatif)', async ({ page }) => {
+  test('TC-FILE-02: Upload file dengan ekstensi terlarang .php (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
     await page.goto('/filehandler/upload');
 
@@ -89,7 +94,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-03: Submit form upload tanpa memilih file (Negatif)', async ({ page }) => {
+  test('TC-FILE-03: Submit form upload tanpa memilih file (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
     await page.goto('/filehandler/upload');
 
@@ -108,7 +114,8 @@ test.describe('Modul 3: File Management', () => {
     await expect(errorAlert).toContainText('Tidak ada file yang dipilih! (Error Code: 4)');
   });
 
-  test('TC-FILE-04: Upload file melebihi batas ukuran limit (Negatif - Boundary)', async ({ page }) => {
+  test('TC-FILE-04: Upload file melebihi batas ukuran limit (Negatif - Boundary)', async () => {
+    const page = getPage();
     await loginUser(page);
     await page.goto('/filehandler/upload');
 
@@ -130,7 +137,8 @@ test.describe('Modul 3: File Management', () => {
     await expect(errorAlert).toContainText(/Ukuran file melebihi limit|Terjadi error saat upload/i);
   });
 
-  test('TC-FILE-05: Download file milik sendiri yang masih utuh (Positif)', async ({ page }) => {
+  test('TC-FILE-05: Download file milik sendiri yang masih utuh (Positif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file khusus untuk didownload agar terjamin utuh dan independen
@@ -169,7 +177,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-06: Download file yang telah dimodifikasi di server - Integrity Check (Negatif)', async ({ page }) => {
+  test('TC-FILE-06: Download file yang telah dimodifikasi di server - Integrity Check (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file baru khusus untuk uji integritas
@@ -209,7 +218,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-07: Download file milik user lain - Akses Ilegal/IDOR (Negatif)', async ({ page }) => {
+  test('TC-FILE-07: Download file milik user lain - Akses Ilegal/IDOR (Negatif)', async () => {
+    const page = getPage();
     // Login sebagai user biasa
     await loginUser(page, 'ubaya@gmail.com', '12345678');
 
@@ -223,7 +233,8 @@ test.describe('Modul 3: File Management', () => {
     await expect(alertDanger).toContainText('File tidak ditemukan atau bukan milik Anda!');
   });
 
-  test('TC-FILE-08: Download file ketika file fisik .enc hilang dari server (Negatif)', async ({ page }) => {
+  test('TC-FILE-08: Download file ketika file fisik .enc hilang dari server (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file baru
@@ -262,7 +273,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-09: Hapus file permanen milik sendiri (Positif)', async ({ page }) => {
+  test('TC-FILE-09: Hapus file permanen milik sendiri (Positif)', async () => {
+    const page = getPage();
     await loginUser(page);
 
     // 1. Upload file baru yang akan dihapus
@@ -302,7 +314,8 @@ test.describe('Modul 3: File Management', () => {
     }
   });
 
-  test('TC-FILE-10: Membatalkan penghapusan file pada dialog konfirmasi (Negatif)', async ({ page }) => {
+  test('TC-FILE-10: Membatalkan penghapusan file pada dialog konfirmasi (Negatif)', async () => {
+    const page = getPage();
     await loginUser(page);
     await page.goto('/dashboard');
 

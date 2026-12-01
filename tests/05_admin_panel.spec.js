@@ -1,9 +1,12 @@
 const { test, expect } = require('@playwright/test');
+const { useModuleVideo } = require('./module-recorder');
 const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
 test.describe('Modul 5: Admin Panel', () => {
+
+  const getPage = useModuleVideo(test, 'Modul_5_Admin_Panel.webm');
 
   // Helper bersihkan login_attempts agar tidak terkena rate limit saat tes berulang
   function resetLoginAttempts() {
@@ -37,7 +40,8 @@ test.describe('Modul 5: Admin Panel', () => {
     resetLoginAttempts();
   });
 
-  test('TC-ADM-01: Tampilan statistik dan tabel utama pada Admin Panel (Positif)', async ({ page }) => {
+  test('TC-ADM-01: Tampilan statistik dan tabel utama pada Admin Panel (Positif)', async () => {
+    const page = getPage();
     await loginAs(page, 'admin@securefilesharing.local', 'password', /.*dashboard\/admin/);
 
     // Verifikasi Heading Admin Panel
@@ -60,7 +64,8 @@ test.describe('Modul 5: Admin Panel', () => {
     await expect(page.locator('.card h5', { hasText: 'Security Logs' })).toBeVisible();
   });
 
-  test('TC-ADM-02: User biasa mencoba mengakses halaman Admin Panel (Negatif)', async ({ page }) => {
+  test('TC-ADM-02: User biasa mencoba mengakses halaman Admin Panel (Negatif)', async () => {
+    const page = getPage();
     // 1. Login sebagai user biasa
     await loginAs(page, 'ubaya@gmail.com', '12345678', /.*dashboard$/);
 
@@ -73,7 +78,8 @@ test.describe('Modul 5: Admin Panel', () => {
     await expect(page.locator('h4')).not.toContainText('Admin Panel');
   });
 
-  test('TC-ADM-03: Verifikasi fitur Data Masking pada Admin Panel (Positif)', async ({ page }) => {
+  test('TC-ADM-03: Verifikasi fitur Data Masking pada Admin Panel (Positif)', async () => {
+    const page = getPage();
     await loginAs(page, 'admin@securefilesharing.local', 'password', /.*dashboard\/admin/);
 
     // 1. Periksa masking Email pada tabel Daftar User (mengandung '***' dan icon sensor)
@@ -97,7 +103,8 @@ test.describe('Modul 5: Admin Panel', () => {
     await expect(firstFileRow.locator('i.bi-shield-lock')).toBeVisible();
   });
 
-  test('TC-ADM-04: Admin mencoba mendownload file milik user lain (Negatif)', async ({ page }) => {
+  test('TC-ADM-04: Admin mencoba mendownload file milik user lain (Negatif)', async () => {
+    const page = getPage();
     await loginAs(page, 'admin@securefilesharing.local', 'password', /.*dashboard\/admin/);
 
     // Cari file di tabel Semua File milik user biasa (bukan Administrator)
@@ -115,7 +122,8 @@ test.describe('Modul 5: Admin Panel', () => {
     await expect(errorAlert).toContainText('Anda tidak boleh membaca file user!');
   });
 
-  test('TC-ADM-05: Admin menghapus file milik user dari Admin Panel (Positif)', async ({ page }) => {
+  test('TC-ADM-05: Admin menghapus file milik user dari Admin Panel (Positif)', async () => {
+    const page = getPage();
     // 1. Login sebagai user biasa terlebih dahulu untuk upload file dummy target penghapusan admin
     await loginAs(page, 'ubaya@gmail.com', '12345678', /.*dashboard$/);
     await page.goto('/filehandler/upload');
@@ -160,7 +168,8 @@ test.describe('Modul 5: Admin Panel', () => {
     expect(updatedFilesCount).toBe(initialFilesCount - 1);
   });
 
-  test('TC-ADM-06: Pencatatan dan tampilan Security Logs di Admin Panel (Positif)', async ({ page }) => {
+  test('TC-ADM-06: Pencatatan dan tampilan Security Logs di Admin Panel (Positif)', async () => {
+    const page = getPage();
     // 1. Picu sebuah event keamanan (LOGIN_FAILED) dengan gagal login 1 kali
     await page.goto('/auth/login');
     const triggerEmail = `log_trigger_${Date.now()}@ubaya.ac.id`;
@@ -187,7 +196,8 @@ test.describe('Modul 5: Admin Panel', () => {
     await expect(latestLogRow.locator('code')).not.toBeEmpty();
   });
 
-  test('TC-ADM-07: Pembedaan visual badge role Admin dan User pada Daftar User (Positif - UI)', async ({ page }) => {
+  test('TC-ADM-07: Pembedaan visual badge role Admin dan User pada Daftar User (Positif - UI)', async () => {
+    const page = getPage();
     await loginAs(page, 'admin@securefilesharing.local', 'password', /.*dashboard\/admin/);
 
     const userTable = page.locator('.card', { hasText: 'Daftar User' }).locator('table');

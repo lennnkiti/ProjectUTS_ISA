@@ -6,6 +6,7 @@ module.exports = defineConfig({
   reporter: [['list'], ['html', { open: 'never' }]],
   use: {
     baseURL: 'http://securefilesharing.local',
+    viewport: { width: 1280, height: 720 },
     trace: 'off',
     screenshot: 'off',
     video: 'off',
@@ -23,4 +24,3 @@ module.exports = defineConfig({
     },
   ],
 });
-

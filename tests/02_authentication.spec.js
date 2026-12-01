@@ -1,7 +1,10 @@
 const { test, expect } = require('@playwright/test');
+const { useModuleVideo } = require('./module-recorder');
 const { execSync } = require('child_process');
 
 test.describe('Modul 2: Authentication & Session', () => {
+
+  const getPage = useModuleVideo(test, 'Modul_2_Authentication_Session.webm');
 
   // Fungsi helper untuk membersihkan login attempts agar pengujian rate-limiting terisolasi
   function resetLoginAttempts() {
@@ -28,7 +31,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     resetLoginAttempts();
   });
 
-  test('TC-AUTH-01: Login valid sebagai User biasa (Positif)', async ({ page }) => {
+  test('TC-AUTH-01: Login valid sebagai User biasa (Positif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
     await expect(page).toHaveTitle(/Login/i);
 
@@ -45,7 +49,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(navbar.locator('a[href*="/dashboard/admin"]')).toHaveCount(0);
   });
 
-  test('TC-AUTH-02: Login valid sebagai Admin (Positif)', async ({ page }) => {
+  test('TC-AUTH-02: Login valid sebagai Admin (Positif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     // Ketik kredensial admin
@@ -61,7 +66,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(navbar.locator('a[href*="/dashboard/admin"]')).toBeVisible();
   });
 
-  test('TC-AUTH-03: Login dengan password salah (Negatif)', async ({ page }) => {
+  test('TC-AUTH-03: Login dengan password salah (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     await typeInput(page, 'input[name="email"]', 'ubaya@gmail.com');
@@ -75,7 +81,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(errorAlert).toContainText(/Email atau password salah! Sisa percobaan:/i);
   });
 
-  test('TC-AUTH-04: Login dengan email/password kosong (Negatif)', async ({ page }) => {
+  test('TC-AUTH-04: Login dengan email/password kosong (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     // Bypass required HTML5 attribute
@@ -91,7 +98,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(errorAlert).toContainText('Email dan password harus diisi');
   });
 
-  test('TC-AUTH-05: Login dengan CSRF token tidak valid/dimanipulasi (Negatif)', async ({ page }) => {
+  test('TC-AUTH-05: Login dengan CSRF token tidak valid/dimanipulasi (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     // Manipulasi token CSRF
@@ -110,7 +118,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(errorAlert).toContainText('Invalid Request!');
   });
 
-  test('TC-AUTH-06: Login dengan input berpola SQL Injection (Negatif)', async ({ page }) => {
+  test('TC-AUTH-06: Login dengan input berpola SQL Injection (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     // Ubah type email ke text agar karakter injection bisa diketik dan disubmit
@@ -129,7 +138,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(errorAlert).toContainText('Input tidak valid!');
   });
 
-  test('TC-AUTH-07: Rate limiting setelah 5 kali gagal login berturut-turut (Negatif - Boundary)', async ({ page }) => {
+  test('TC-AUTH-07: Rate limiting setelah 5 kali gagal login berturut-turut (Negatif - Boundary)', async () => {
+    const page = getPage();
     await page.goto('/auth/login');
 
     // Lakukan login gagal 5 kali berturut-turut
@@ -151,7 +161,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(errorAlert).toContainText('Terlalu banyak percobaan login! Coba lagi dalam 15 menit!');
   });
 
-  test('TC-AUTH-08: Logout dari sistem (Positif)', async ({ page }) => {
+  test('TC-AUTH-08: Logout dari sistem (Positif)', async () => {
+    const page = getPage();
     // 1. Login terlebih dahulu
     await page.goto('/auth/login');
     await typeInput(page, 'input[name="email"]', 'ubaya@gmail.com');
@@ -171,7 +182,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(page).toHaveURL(/.*auth\/login/);
   });
 
-  test('TC-AUTH-09: Perpanjang sesi melalui Session Timeout Warning Modal (Positif)', async ({ page }) => {
+  test('TC-AUTH-09: Perpanjang sesi melalui Session Timeout Warning Modal (Positif)', async () => {
+    const page = getPage();
     // 1. Login user
     await page.goto('/auth/login');
     await typeInput(page, 'input[name="email"]', 'ubaya@gmail.com');
@@ -210,7 +222,8 @@ test.describe('Modul 2: Authentication & Session', () => {
     await expect(page).toHaveURL(/.*dashboard/);
   });
 
-  test('TC-AUTH-10: Auto-logout saat waktu idle timeout habis (Positif)', async ({ page }) => {
+  test('TC-AUTH-10: Auto-logout saat waktu idle timeout habis (Positif)', async () => {
+    const page = getPage();
     // 1. Login user
     await page.goto('/auth/login');
     await typeInput(page, 'input[name="email"]', 'ubaya@gmail.com');

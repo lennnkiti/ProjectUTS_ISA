@@ -1,6 +1,9 @@
 const { test, expect } = require('@playwright/test');
+const { useModuleVideo } = require('./module-recorder');
 
 test.describe('Modul 1: User Registration', () => {
+
+  const getPage = useModuleVideo(test, 'Modul_1_User_Registration.webm');
 
   // Helper agar ada efek mengetik karakter per karakter (keystroke visual)
   async function typeInput(page, selector, text, delay = 50) {
@@ -18,7 +21,8 @@ test.describe('Modul 1: User Registration', () => {
     password: 'password' // Tepat 8 karakter (Boundary test)
   };
 
-  test('TC-REG-01: Registrasi akun baru dengan data valid dan password tepat 8 karakter (Positif - Boundary)', async ({ page }) => {
+  test('TC-REG-01: Registrasi akun baru dengan data valid dan password tepat 8 karakter (Positif - Boundary)', async () => {
+    const page = getPage();
     // 1. Buka halaman registrasi
     await page.goto('/auth/register');
     await expect(page).toHaveTitle(/Register/i);
@@ -38,7 +42,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(successAlert).toContainText('Registrasi berhasil, silakan login');
   });
 
-  test('TC-REG-02: Registrasi dengan field kosong / bypass client validation (Negatif)', async ({ page }) => {
+  test('TC-REG-02: Registrasi dengan field kosong / bypass client validation (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/register');
 
     // Bypass atribut HTML5 'required' untuk menguji validasi server-side
@@ -55,7 +60,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(errorAlert).toContainText('Semua field harus diisi');
   });
 
-  test('TC-REG-03: Registrasi dengan format email tidak valid (Negatif)', async ({ page }) => {
+  test('TC-REG-03: Registrasi dengan format email tidak valid (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/register');
 
     // Ketik nama dan password valid
@@ -82,7 +88,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(errorAlert).toContainText('Format email tidak valid');
   });
 
-  test('TC-REG-04: Registrasi dengan password kurang dari 8 karakter (7 karakter) (Negatif - Boundary)', async ({ page }) => {
+  test('TC-REG-04: Registrasi dengan password kurang dari 8 karakter (7 karakter) (Negatif - Boundary)', async () => {
+    const page = getPage();
     await page.goto('/auth/register');
 
     const testEmail = `boundary7_${Date.now()}@ubaya.ac.id`;
@@ -104,7 +111,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(page.locator('input[name="email"]')).toHaveValue(testEmail);
   });
 
-  test('TC-REG-05: Registrasi dengan Password dan Konfirmasi Password tidak cocok (Negatif)', async ({ page }) => {
+  test('TC-REG-05: Registrasi dengan Password dan Konfirmasi Password tidak cocok (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/register');
 
     await typeInput(page, 'input[name="name"]', 'User Mismatch Password');
@@ -120,7 +128,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(errorAlert).toContainText('Password dan konfirmasi tidak cocok');
   });
 
-  test('TC-REG-06: Registrasi menggunakan email yang sudah terdaftar (Negatif)', async ({ page }) => {
+  test('TC-REG-06: Registrasi menggunakan email yang sudah terdaftar (Negatif)', async () => {
+    const page = getPage();
     await page.goto('/auth/register');
 
     // Gunakan email user yang sudah terdaftar dari TC-REG-01
@@ -137,7 +146,8 @@ test.describe('Modul 1: User Registration', () => {
     await expect(errorAlert).toContainText('Email sudah terdaftar');
   });
 
-  test('TC-REG-07: Akses halaman register saat pengguna sudah login (Positif)', async ({ page }) => {
+  test('TC-REG-07: Akses halaman register saat pengguna sudah login (Positif)', async () => {
+    const page = getPage();
     // 1. Login terlebih dahulu menggunakan akun dari TC-REG-01
     await page.goto('/auth/login');
     await typeInput(page, 'input[name="email"]', validUser.email);
